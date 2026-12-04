@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="星图远航：一张星图，一艘船，燃料决定你敢飞多远。">
+<link rel="icon" href="data:,">
+<title>星图远航：燃料决定你敢飞多远</title>
+<style>
+  :root { --bg: #04081a; }
+  html, body { margin: 0; padding: 0; background: var(--bg); min-height: 100vh; overflow-x: clip; }
+  body { display: flex; align-items: center; justify-content: center; overflow-x: clip; overflow-y: hidden; }
+  canvas { display: block; margin: 0 auto; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="星图远航游戏画面"></canvas>
+<script>
+  // 画布按窗口等比缩放：逻辑 1280×720 不变，铺满屏幕不拉伸。
+  function fitCanvas() {
+    const c = document.getElementById('game');
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    c.style.width = Math.floor(1280 * scale) + 'px';
+    c.style.height = Math.floor(720 * scale) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
